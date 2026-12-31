@@ -73,6 +73,9 @@
     font-size: 1.1rem;
     cursor: pointer;
   }
+  .versiculo { margin-top: 1.2rem; color: var(--oro); }
+  #versiculo { font-size: 1.25rem; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+  #cita { font-size: 1rem; font-style: normal; color: var(--suave); }
   #firma { margin-top: 1rem; font-size: 1.3rem; color: var(--oro); }
   @media (prefers-reduced-motion: no-preference) {
     #feliz { animation: aparecer 1.2s ease-out; }
@@ -100,6 +103,10 @@
       <h1>¡Feliz Año Nuevo 2027!</h1>
       <p id="nombre" hidden></p>
       <p id="mensaje"></p>
+      <blockquote class="versiculo">
+        <p id="versiculo"></p>
+        <cite id="cita"></cite>
+      </blockquote>
       <p id="firma"></p>
       <button id="volver" type="button" hidden>Volver a la cuenta regresiva</button>
     </section>
@@ -108,6 +115,8 @@
 <script>
 // ===== Lo que puedes cambiar =====
 const MENSAJE = "Que este año te traiga salud, alegría y muchos momentos bonitos con la gente que quieres.";
+const VERSICULO = "Jehová te bendiga, y te guarde.";
+const CITA = "Números 6:24";
 const FIRMA = "Alvaro";
 const ADELANTO = "completo"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
 const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
@@ -120,6 +129,8 @@ const nombre = (params.get("para") || "").trim().slice(0, 40);
 const meta = params.get("demo") === "1" ? Date.now() + 10000 : FECHA.getTime();
 
 $("mensaje").textContent = MENSAJE;
+$("versiculo").textContent = "“" + VERSICULO + "”";
+$("cita").textContent = CITA;
 $("firma").textContent = "— " + FIRMA;
 if (nombre) {
   $("intro").textContent = nombre + ", falta muy poco para el 2027";

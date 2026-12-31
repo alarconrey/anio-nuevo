@@ -140,11 +140,15 @@
   }
   @keyframes desplegar { from { opacity: 0; transform: translateY(30px) scale(.86); } }
   .fecha { font-size: .95rem; color: #85505a; text-align: right; }
-  #saludo, #texto p, #firma { font-family: var(--mano); font-weight: 500; overflow-wrap: anywhere; }
+  #saludo, #texto p, #versiculo, #despedida, #firma { font-family: var(--mano); font-weight: 500; overflow-wrap: anywhere; }
   #saludo { margin-top: 1rem; font-size: 1.9rem; line-height: 1.15; }
   h1 { margin: .5rem 0 1rem; font-family: var(--mano); font-size: clamp(2.9rem, 14vw, 4.4rem); line-height: .95; font-weight: 700; color: var(--rojo); text-wrap: balance; }
   #texto p { font-size: 1.6rem; line-height: 1.3; }
   #texto p + p { margin-top: .8rem; }
+  .versiculo { margin: 1.6rem 0; text-align: center; color: var(--rojo); }
+  #versiculo { font-size: 2rem; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+  #cita { display: block; margin-top: .4rem; font-size: .95rem; font-style: normal; color: #85505a; }
+  #despedida { font-size: 1.6rem; line-height: 1.3; }
   #firma { margin-top: 1.4rem; font-size: 2rem; text-align: right; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -176,6 +180,11 @@
       <p id="saludo"></p>
       <h1>¡Feliz Año Nuevo!</h1>
       <div id="texto"></div>
+      <blockquote class="versiculo">
+        <p id="versiculo"></p>
+        <cite id="cita"></cite>
+      </blockquote>
+      <p id="despedida"></p>
       <p id="firma" hidden></p>
     </article>
     <button id="volver" type="button" hidden>Volver a la cuenta regresiva</button>
@@ -185,9 +194,11 @@
 // ===== Lo que puedes cambiar =====
 const TEXTO = [ // cada línea es un párrafo
   "Se va un año y empieza otro, y quería que tuvieras unas palabras mías.",
-  "Que el 2027 te traiga salud, alegría y muchos momentos bonitos con la gente que quieres.",
-  "¡Un abrazo enorme!"
+  "Que el 2027 te traiga salud, alegría y muchos momentos bonitos con la gente que quieres."
 ];
+const VERSICULO = "Jehová te bendiga, y te guarde.";
+const CITA = "Números 6:24";
+const DESPEDIDA = "¡Un abrazo enorme!";
 const FIRMA = "Alvaro";
 const ADELANTO = "completo"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
 const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
@@ -208,6 +219,9 @@ for (const parrafo of TEXTO) {
   p.textContent = parrafo;
   $("texto").append(p);
 }
+$("versiculo").textContent = "“" + VERSICULO + "”";
+$("cita").textContent = CITA;
+$("despedida").textContent = DESPEDIDA;
 if (FIRMA) { $("firma").textContent = FIRMA; $("firma").hidden = false; }
 
 // ===== Cuenta regresiva =====
