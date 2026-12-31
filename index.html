@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Año Nuevo 2027</title>
+<meta name="description" content="Hay algo para ti cuando el reloj llegue a cero.">
+<meta name="theme-color" content="#0b1030">
+<!-- Vista previa en WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="✨ Cuenta regresiva al 2027">
+<meta property="og:description" content="Hay algo para ti cuando el reloj llegue a cero.">
+<style>
+  :root {
+    --noche: #0b1030;
+    --horizonte: #3a2350;
+    --oro: #f6cf7a;
+    --claro: #fff6e2;
+    --suave: #c3bddb;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html { height: 100%; background: var(--noche); }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: linear-gradient(var(--noche) 35%, var(--horizonte)) fixed;
+    color: var(--claro);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    grid-template-columns: minmax(0, 34rem);
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  }
+  .intro { font-size: 1.25rem; line-height: 1.4; color: var(--suave); overflow-wrap: anywhere; }
+  .reloj { margin-top: 1.25rem; }
+  .fila { display: flex; align-items: baseline; justify-content: center; gap: .75rem; }
+  .fila b {
+    width: 2ch;
+    text-align: right;
+    font-size: min(30vw, 17vh, 9rem);
+    line-height: 1.08;
+    font-weight: 200;
+    font-variant-numeric: tabular-nums;
+    color: var(--oro);
+  }
+  .fila span { width: 5.5rem; text-align: left; font-size: 1.1rem; color: var(--suave); }
+  #final { font-size: min(65vw, 50vh); line-height: 1.1; font-weight: 200; color: var(--oro); font-variant-numeric: tabular-nums; }
+  h1 { font-size: clamp(2.8rem, 14vw, 5.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+  #nombre { margin-top: .6rem; font-size: clamp(1.8rem, 9vw, 3.2rem); line-height: 1.15; font-weight: 300; color: var(--oro); overflow-wrap: anywhere; }
+  #mensaje { margin: 1.5rem auto 0; max-width: 26rem; font-size: 1.15rem; line-height: 1.55; text-wrap: pretty; }
+  #feliz { text-shadow: 0 2px 18px var(--noche); }
+  #avance { font-size: clamp(2.2rem, 11vw, 4rem); line-height: 1.1; font-weight: 700; overflow-wrap: anywhere; text-wrap: balance; }
+  #nota { margin: 1.4rem auto 0; max-width: 22rem; font-size: 1.1rem; line-height: 1.4; text-wrap: balance; }
+  #volver {
+    display: block;
+    min-height: 48px;
+    margin: 1.2rem auto 0;
+    padding: .6rem 1.3rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  #firma { margin-top: 1rem; font-size: 1.3rem; color: var(--oro); }
+  @media (prefers-reduced-motion: no-preference) {
+    #feliz { animation: aparecer 1.2s ease-out; }
+    @keyframes aparecer { from { opacity: 0; transform: scale(.9); } }
+  }
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+  <section id="cuenta">
+    <p class="intro" id="intro">Falta muy poco para el 2027</p>
+    <div class="reloj" id="reloj" role="timer">
+      <div class="fila" id="filaDias" hidden><b id="d">0</b><span>días</span></div>
+      <div class="fila"><b id="h">00</b><span>horas</span></div>
+      <div class="fila"><b id="m">00</b><span>minutos</span></div>
+      <div class="fila"><b id="s">00</b><span>segundos</span></div>
+    </div>
+    <div id="final" hidden></div>
+    <p id="avance" hidden></p>
+    <p id="nota" hidden>Eso fue solo un adelanto. Vuelve a medianoche: hay un mensaje para ti.</p>
+  </section>
+  <div aria-live="polite">
+    <section id="feliz" hidden>
+      <h1>¡Feliz Año Nuevo 2027!</h1>
+      <p id="nombre" hidden></p>
+      <p id="mensaje"></p>
+      <p id="firma"></p>
+      <button id="volver" type="button" hidden>Volver a la cuenta regresiva</button>
+    </section>
+  </div>
+</main>
+<script>
+// ===== Lo que puedes cambiar =====
+const MENSAJE = "Que este año te traiga salud, alegría y muchos momentos bonitos con la gente que quieres.";
+const FIRMA = "Alvaro";
+const ADELANTO = "completo"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
+const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
+// Links: ?para=Ana   ·   Prueba de 10 segundos: ?para=Ana&demo=1   ·   Repetir el adelanto: ?adelanto=1 (o =completo, =corto)
+// =================================
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const nombre = (params.get("para") || "").trim().slice(0, 40);
+const meta = params.get("demo") === "1" ? Date.now() + 10000 : FECHA.getTime();
+
+$("mensaje").textContent = MENSAJE;
+$("firma").textContent = "— " + FIRMA;
+if (nombre) {
+  $("intro").textContent = nombre + ", falta muy poco para el 2027";
+  $("nombre").textContent = nombre;
+  $("nombre").hidden = false;
+}
+
+const dos = n => String(n).padStart(2, "0");
+let celebrando = false;
+
+function actualizar() {
+  const ms = meta - Date.now();
+  if (ms <= 0) return celebrar();
+  const t = Math.ceil(ms / 1000);
+  const dias = Math.floor(t / 86400);
+  $("filaDias").hidden = dias === 0;
+  $("d").textContent = dias;
+  $("h").textContent = dos(Math.floor(t / 3600) % 24);
+  $("m").textContent = dos(Math.floor(t / 60) % 60);
+  $("s").textContent = dos(t % 60);
+  $("reloj").hidden = t <= 10;
+  $("final").hidden = t > 10;
+  $("final").textContent = t;
+  if (t <= 60) $("nota").hidden = true;
+  setTimeout(actualizar, ms % 1000 || 1000);
+}
+
+function celebrar() {
+  $("cuenta").hidden = true;
+  $("feliz").hidden = false;
+  celebrando = true;
+}
+
+// ===== Estrellas y fuegos artificiales =====
+const lienzo = $("cielo"), c = lienzo.getContext("2d");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const colores = ["#f6cf7a", "#ff8f70", "#ff6f9f", "#8fd3ff", "#b9a2ff", "#fff6e2"];
+const azar = (a, b) => a + Math.random() * (b - a);
+const estrellas = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random() * .8, r: azar(.4, 1.4), f: azar(0, 6) }));
+let W, H, cohetes = [], chispas = [], proximo = 0, antes = 0;
+
+function medir() {
+  const escala = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  lienzo.width = W * escala; lienzo.height = H * escala;
+  c.setTransform(escala, 0, 0, escala, 0, 0);
+  if (quieto) dibujarEstrellas(0);
+}
+
+function dibujarEstrellas(t) {
+  c.fillStyle = "#fff6e2";
+  for (const e of estrellas) {
+    c.globalAlpha = .45 + .3 * Math.sin(t / 900 + e.f);
+    c.beginPath(); c.arc(e.x * W, e.y * H, e.r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+
+function explotar(x, y) {
+  const color = colores[Math.floor(Math.random() * colores.length)];
+  const fuerza = azar(110, 210);
+  for (let i = 0; i < 65; i++) {
+    const a = azar(0, Math.PI * 2), v = fuerza * Math.sqrt(Math.random());
+    chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, dura: azar(1.1, 2), color });
+  }
+}
+
+function cuadro(t) {
+  const dt = Math.min((t - antes) / 1000, .05);
+  antes = t;
+  c.clearRect(0, 0, W, H);
+  dibujarEstrellas(t);
+
+  if (celebrando && t > proximo) {
+    cohetes.push({ x: azar(.12, .88) * W, y: H, fin: azar(.1, .45) * H });
+    proximo = t + azar(350, 900);
+  }
+  c.lineCap = "round";
+  c.lineWidth = 2;
+  cohetes = cohetes.filter(k => {
+    k.y -= H * .85 * dt;
+    c.strokeStyle = "#f6cf7a";
+    c.beginPath(); c.moveTo(k.x, k.y); c.lineTo(k.x, k.y + 16); c.stroke();
+    if (k.y > k.fin) return true;
+    explotar(k.x, k.y);
+    return false;
+  });
+  chispas = chispas.filter(p => {
+    const roce = Math.pow(.3, dt);
+    p.vx *= roce; p.vy = p.vy * roce + 70 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.vida -= dt / p.dura;
+    if (p.vida <= 0) return false;
+    c.globalAlpha = p.vida;
+    c.strokeStyle = p.color;
+    c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * .07, p.y - p.vy * .07); c.stroke();
+    return true;
+  });
+  c.globalAlpha = 1;
+  requestAnimationFrame(cuadro);
+}
+
+addEventListener("resize", medir);
+// ===== Adelanto: solo la primera vez que abren, y nunca cerca de medianoche =====
+const CLAVE = "adelanto2027:" + location.pathname;
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+
+const modo = ["completo", "corto"].includes(params.get("adelanto")) ? params.get("adelanto") : ADELANTO;
+
+function marcarVisto() {
+  try { localStorage.setItem(CLAVE, "1"); } catch {}
+}
+
+// Espera a que toquen el botón o a que llegue la medianoche, lo que pase primero
+function volverOMedianoche() {
+  return new Promise(listo => {
+    $("volver").onclick = listo;
+    (function vigilar() {
+      const falta = meta - Date.now();
+      if (falta <= 0) listo(); else setTimeout(vigilar, Math.min(falta, 1000));
+    })();
+  });
+}
+
+function tocaAdelanto() {
+  if (params.get("demo") === "1" || meta - Date.now() < 120000) return false;
+  if (params.has("adelanto")) return true; // para probarlo otra vez
+  try { return !localStorage.getItem(CLAVE); } catch { return true; }
+}
+
+const textoIntro = $("intro").textContent;
+
+async function adelanto() {
+  $("intro").textContent = (nombre ? nombre + ", un" : "Un") + " pequeño adelanto en";
+  $("reloj").hidden = true;
+  $("final").hidden = false;
+  for (let n = 10; n > 0; n--) {
+    $("final").textContent = n;
+    await pausa(1000);
+  }
+  if (modo === "completo") {
+    marcarVisto();
+    $("cuenta").hidden = true;
+    $("feliz").hidden = false;
+    $("volver").hidden = false;
+    celebrando = true;
+    return volverOMedianoche();
+  }
+  $("final").hidden = true;
+  $("intro").hidden = true;
+  $("avance").textContent = (nombre ? nombre + ", se" : "Se") + " viene el 2027";
+  $("avance").hidden = false;
+  celebrando = true;
+  await pausa(4000);
+  celebrando = false; // los últimos fuegos terminan de caer
+  await pausa(2000);
+}
+
+function terminarAdelanto() {
+  $("volver").hidden = true;
+  if (Date.now() >= meta && !$("feliz").hidden) return;
+  $("feliz").hidden = true;
+  $("cuenta").hidden = false;
+  celebrando = false;
+  $("avance").hidden = true;
+  $("final").hidden = true;
+  $("reloj").hidden = false;
+  $("intro").textContent = textoIntro;
+  $("intro").hidden = false;
+  if (modo === "completo") $("nota").textContent = "Vuelve a medianoche para recibir el 2027.";
+  $("nota").hidden = false;
+}
+
+async function empezar() {
+  if (tocaAdelanto()) {
+    try { await adelanto(); } catch (e) { console.warn(e); }
+    terminarAdelanto();
+    marcarVisto();
+  }
+  actualizar(); // la cuenta real siempre arranca, pase lo que pase con el adelanto
+}
+
+medir();
+empezar();
+if (!quieto) requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>

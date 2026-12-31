@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para Vania</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Se abre a medianoche.">
+<meta name="theme-color" content="#0a1230">
+<meta property="og:type" content="website">
+<meta property="og:title" content="💌 Vania, tienes una carta">
+<meta property="og:description" content="Se abre a medianoche.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --fondo: #0a1230;
+    --ciruela: #45203f;
+    --luz: #ffdf9e;
+    --suave: #d3cbe3;
+    --tinta: #4b1421;
+    --rojo: #b8343f;
+    --rojo-claro: #c9464f;
+    --rojo-oscuro: #8d222d;
+    --oro: #e0a83c;
+    --papel: #fffdf8;
+    --mano: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--fondo); }
+  body {
+    color: var(--suave);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  main {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  }
+
+  /* --- Cielo --- */
+  .cielo { position: fixed; inset: 0; background: linear-gradient(var(--fondo) 30%, var(--ciruela)); }
+  .cielo i { position: absolute; border-radius: 50%; background: #fff3d6; opacity: .65; animation: titilar 4s ease-in-out infinite alternate; }
+  @keyframes titilar { from { opacity: .15; } to { opacity: .85; } }
+
+  /* --- Sobre cerrado --- */
+  #espera { width: 100%; text-align: center; }
+  #aviso { min-height: 1.5em; font-size: 1.15rem; line-height: 1.5; }
+  #tiempo { color: var(--luz); font-size: min(18vw, 6rem); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .sobre {
+    position: relative;
+    display: block;
+    width: min(100%, 400px);
+    aspect-ratio: 3 / 2;
+    margin: 2.5rem auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--rojo-oscuro);
+    color: inherit;
+    font: inherit;
+    perspective: 900px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 34px rgb(255 190 110 / .38));
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .6s ease, opacity .5s ease;
+  }
+  .sobre:focus-visible { outline: 3px solid var(--luz); outline-offset: 6px; }
+  .sobre > * { position: absolute; display: block; }
+  .hoja { z-index: 2; inset: 6% 5%; border-radius: 4px; background: var(--papel); transition: transform .9s cubic-bezier(.3, .8, .3, 1) .65s; }
+  .hoja::after { content: ""; position: absolute; top: 7%; left: 50%; height: 52%; aspect-ratio: 1; transform: translateX(-50%) rotate(-3deg); background: url(vania.jpg) center / cover; }
+  .bolsillo { z-index: 3; inset: 0; width: 100%; height: 100%; border-radius: 8px; }
+  .solapa {
+    z-index: 4;
+    inset: 0 0 auto;
+    height: 60%;
+    background: var(--rojo-claro);
+    clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%);
+    transform-origin: top;
+    transition: transform .7s ease-in-out, z-index 0s .35s, background 0s .35s;
+  }
+  .sello {
+    z-index: 5;
+    left: 50%; top: 57%;
+    width: 21%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 48% 52% 50% 50% / 52% 49% 51% 48%;
+    background: var(--oro);
+    box-shadow: inset 0 0 0 5px #edc061, inset 0 0 0 6.5px #b9832a, 0 2px 5px rgb(75 20 33 / .4);
+    color: #6d4710;
+    font-weight: 800;
+    font-size: 1.05rem;
+    transform: translate(-50%, -50%);
+    transition: transform .3s ease-in, opacity .3s, top .7s ease-in-out;
+  }
+  .destino {
+    z-index: 4;
+    left: 5%; right: 5%; bottom: 5%;
+    font-family: var(--mano);
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #fff1e4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .entreabierto .solapa { transform: rotateX(58deg); }
+  .entreabierto .sello { top: 36%; transform: translate(-50%, -50%) scale(1.08); }
+  .entreabierto .hoja::after { visibility: hidden; } /* no revela la sorpresa */
+  #nota { margin: 2rem auto 0; max-width: 21rem; font-size: 1.1rem; line-height: 1.4; text-wrap: balance; }
+  #volver {
+    display: block;
+    min-height: 48px;
+    margin: 1.2rem auto 0;
+    padding: .6rem 1.3rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .abierto { cursor: default; transform: translateY(18%); }
+  .abierto .sello { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+  .abierto .solapa { z-index: 1; transform: rotateX(180deg); background: var(--rojo-oscuro); }
+  .abierto .hoja { transform: translateY(-58%); }
+  .guardado { opacity: 0; transform: translateY(60%); }
+  .temblor { animation: temblor .45s; }
+  @keyframes temblor { 20%, 60% { transform: rotate(-2.5deg); } 40%, 80% { transform: rotate(2.5deg); } }
+
+  /* --- Carta abierta --- */
+  #carta {
+    color: var(--tinta);
+    width: min(100%, 34rem);
+    padding: clamp(1.6rem, 7vw, 3rem);
+    background: var(--papel);
+    border-radius: 4px;
+    border-top: 10px solid var(--rojo);
+    box-shadow: 0 0 60px rgb(255 200 130 / .3);
+    animation: desplegar .8s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes desplegar { from { opacity: 0; transform: translateY(30px) scale(.86); } }
+  .fecha { font-size: .95rem; color: #85505a; text-align: right; }
+  #saludo, #texto p, #versiculo, #despedida, #firma { font-family: var(--mano); font-weight: 500; overflow-wrap: anywhere; }
+  #saludo { margin-top: 1rem; font-size: 1.9rem; line-height: 1.15; }
+  h1 { margin: .5rem 0 1rem; font-family: var(--mano); font-size: clamp(2.9rem, 14vw, 4.4rem); line-height: .95; font-weight: 700; color: var(--rojo); text-wrap: balance; }
+  .foto {
+    position: relative;
+    width: min(88%, 19rem);
+    margin: 1.6rem auto 1.8rem;
+    padding: 10px 10px 0;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(75 20 33 / .07), 0 8px 18px rgb(75 20 33 / .22);
+    transform: rotate(-2.5deg);
+  }
+  .foto::before { /* cinta adhesiva */
+    content: "";
+    position: absolute;
+    top: -13px; left: 50%;
+    width: 88px; height: 26px;
+    background: rgb(224 168 60 / .75);
+    transform: translateX(-50%) rotate(2deg);
+  }
+  .foto img { display: block; width: 100%; height: auto; }
+  .foto figcaption { padding: .35rem 0 .5rem; font-family: var(--mano); font-size: 1.7rem; line-height: 1.1; text-align: center; }
+  #texto p { font-size: 1.6rem; line-height: 1.3; }
+  #texto p + p { margin-top: .8rem; }
+  .versiculo { margin: 1.6rem 0; text-align: center; color: var(--rojo); }
+  #versiculo { font-size: 2rem; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+  #cita { display: block; margin-top: .4rem; font-size: .95rem; font-style: normal; color: #85505a; }
+  #despedida { font-size: 1.6rem; line-height: 1.3; }
+  #firma { margin-top: 1.4rem; font-size: 2rem; text-align: right; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="cielo" id="cielo" aria-hidden="true"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<main>
+  <section id="espera">
+    <p id="aviso" aria-live="polite">Esta carta se abre en</p>
+    <div id="tiempo" role="timer"></div>
+    <button class="sobre" id="sobre" type="button" aria-label="Sobre cerrado">
+      <span class="hoja"></span>
+      <svg class="bolsillo" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 150 112 300 0V200H0Z" fill="#b8343f"/>
+        <path d="M0 200 138 96Q150 88 162 96L300 200" fill="#c03b46" stroke="#a02a35"/>
+      </svg>
+      <span class="solapa"></span>
+      <span class="sello">2027</span>
+      <span class="destino" id="destino"></span>
+    </button>
+    <p id="nota" hidden>Eso fue solo un adelanto. Vuelve a medianoche para abrir tu carta.</p>
+  </section>
+  <div aria-live="polite">
+    <article id="carta" hidden>
+      <p class="fecha">1 de enero de 2027</p>
+      <p id="saludo"></p>
+      <h1>¡Feliz Año Nuevo!</h1>
+      <figure class="foto">
+        <img src="vania.jpg" width="900" height="900" alt="Foto de Vania">
+        <figcaption>Vania</figcaption>
+      </figure>
+      <div id="texto"></div>
+      <blockquote class="versiculo">
+        <p id="versiculo"></p>
+        <cite id="cita"></cite>
+      </blockquote>
+      <p id="despedida"></p>
+      <p id="firma" hidden></p>
+    </article>
+    <button id="volver" type="button" hidden>Volver a la cuenta regresiva</button>
+  </div>
+</main>
+<script>
+// ===== Lo que puedes cambiar =====
+const TEXTO = [ // cada línea es un párrafo
+  "Se va un año y empieza otro, y no quería que llegara sin decirte algo: gracias por tu amistad. Eres una amiga muy especial para mí, y le doy gracias a Dios por haberte puesto en mi camino.",
+];
+const VERSICULO = "Jehová te bendiga, y te guarde.";
+const CITA = "Números 6:24";
+const DESPEDIDA = "¡Un abrazo enorme!";
+const FIRMA = "Alvaro";
+const ADELANTO = "corto"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
+const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
+// Link: vania.html   ·   Prueba de 10 segundos: vania.html?demo=1   ·   Repetir el adelanto: ?adelanto=1 (o =completo, =corto)
+// =================================
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const nombre = "Vania";
+const meta = params.get("demo") === "1" ? Date.now() + 10000 : FECHA.getTime();
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sobre = $("sobre");
+
+$("destino").textContent = "Para " + (nombre || "ti");
+$("saludo").textContent = "Para " + (nombre || "ti") + ":";
+for (const parrafo of TEXTO) {
+  const p = document.createElement("p");
+  p.textContent = parrafo;
+  $("texto").append(p);
+}
+$("versiculo").textContent = "“" + VERSICULO + "”";
+$("cita").textContent = CITA;
+$("despedida").textContent = DESPEDIDA;
+if (FIRMA) { $("firma").textContent = FIRMA; $("firma").hidden = false; }
+
+// ===== Estrellas =====
+for (let i = 0; i < 60; i++) {
+  const e = document.createElement("i"), lado = 1 + Math.random() * 2;
+  e.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${lado}px;height:${lado}px;animation-delay:${-Math.random() * 8}s`;
+  $("cielo").append(e);
+}
+
+// ===== Cuenta regresiva =====
+const dos = n => String(n).padStart(2, "0");
+let abriendo = false, adelantando = false, relojAviso;
+
+function actualizar() {
+  const ms = meta - Date.now();
+  if (ms <= 0) return abrir();
+  const t = Math.ceil(ms / 1000), dias = Math.floor(t / 86400);
+  const hms = [Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].map(dos).join(":");
+  $("tiempo").textContent = t <= 10 ? t : (dias ? dias + "d " : "") + hms;
+  if (t <= 60) $("nota").hidden = true;
+  setTimeout(actualizar, ms % 1000 || 1000);
+}
+
+sobre.addEventListener("click", () => {
+  if (abriendo || adelantando) return;
+  $("aviso").textContent = "¡Todavía no! Se abre a medianoche";
+  temblar();
+  clearTimeout(relojAviso);
+  relojAviso = setTimeout(() => { $("aviso").textContent = "Esta carta se abre en"; }, 2500);
+});
+
+const esperar = ms => new Promise(r => setTimeout(r, quieto ? 0 : ms));
+
+async function abrir(aviso = "Ya es 2027") {
+  if (!$("carta").hidden) { // ya la estaba leyendo cuando dieron las doce
+    if (!quieto) lanzarConfeti();
+    return;
+  }
+  abriendo = true;
+  clearTimeout(relojAviso);
+  $("aviso").textContent = aviso;
+  $("tiempo").style.visibility = "hidden"; // deja espacio para que se abra el sobre
+  sobre.classList.remove("temblor");
+  await esperar(700);
+  sobre.classList.add("abierto");
+  await esperar(1900);
+  sobre.classList.add("guardado");
+  await esperar(400);
+  $("espera").hidden = true;
+  $("carta").hidden = false;
+  scrollTo(0, 0);
+  if (!quieto) lanzarConfeti();
+}
+
+// ===== Confeti: cae una vez y deja leer la carta =====
+function lanzarConfeti() {
+  const l = $("confeti"), c = l.getContext("2d");
+  const azar = (a, b) => a + Math.random() * (b - a);
+  const colores = ["#e0a83c", "#f6cf7a", "#c98a2b", "#fff3d6"];
+  let W, H, antes = performance.now();
+  const medir = () => {
+    const e = Math.min(devicePixelRatio || 1, 2);
+    W = l.clientWidth; H = l.clientHeight;
+    l.width = W * e; l.height = H * e;
+    c.setTransform(e, 0, 0, e, 0, 0);
+  };
+  medir();
+  addEventListener("resize", medir);
+  let papeles = Array.from({ length: 110 }, () => ({
+    x: azar(0, W), y: azar(-H * .9, -10), v: azar(130, 240), g: azar(0, 6), r: azar(2, 6),
+    w: azar(6, 10), h: azar(9, 15), color: colores[Math.floor(Math.random() * colores.length)]
+  }));
+  requestAnimationFrame(function caer(t) {
+    const dt = Math.max(0, Math.min((t - antes) / 1000, .05));
+    antes = t;
+    c.clearRect(0, 0, W, H);
+    papeles = papeles.filter(p => p.y < H + 20);
+    for (const p of papeles) {
+      p.y += p.v * dt; p.g += p.r * dt;
+      c.save();
+      c.translate(p.x + Math.sin(p.g) * 14, p.y);
+      c.rotate(p.g * .6);
+      c.scale(1, Math.cos(p.g * 1.7));
+      c.fillStyle = p.color;
+      c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      c.restore();
+    }
+    if (papeles.length) requestAnimationFrame(caer);
+  });
+}
+
+// ===== Adelanto: solo la primera vez que abren, y nunca cerca de medianoche =====
+const CLAVE = "adelanto2027:" + location.pathname;
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+
+const modo = ["completo", "corto"].includes(params.get("adelanto")) ? params.get("adelanto") : ADELANTO;
+
+function marcarVisto() {
+  try { localStorage.setItem(CLAVE, "1"); } catch {}
+}
+
+// Espera a que toquen el botón o a que llegue la medianoche, lo que pase primero
+function volverOMedianoche() {
+  return new Promise(listo => {
+    $("volver").onclick = listo;
+    (function vigilar() {
+      const falta = meta - Date.now();
+      if (falta <= 0) listo(); else setTimeout(vigilar, Math.min(falta, 1000));
+    })();
+  });
+}
+
+function tocaAdelanto() {
+  if (params.get("demo") === "1" || meta - Date.now() < 120000) return false;
+  if (params.has("adelanto")) return true; // para probarlo otra vez
+  try { return !localStorage.getItem(CLAVE); } catch { return true; }
+}
+
+function temblar() {
+  sobre.classList.remove("temblor");
+  void sobre.offsetWidth; // reinicia la animación
+  sobre.classList.add("temblor");
+}
+
+async function adelanto() {
+  adelantando = true;
+  $("aviso").textContent = "Un pequeño adelanto en";
+  for (let n = 10; n > 0; n--) {
+    $("tiempo").textContent = n;
+    await pausa(1000);
+  }
+  if (modo === "completo") {
+    marcarVisto();
+    await abrir("Tu carta se adelantó un poco");
+    $("volver").hidden = false;
+    return volverOMedianoche();
+  }
+  $("tiempo").style.visibility = "hidden";
+  $("aviso").textContent = "¿Se abre?";
+  temblar();
+  await pausa(900);
+  temblar();
+  await pausa(900);
+  sobre.classList.add("entreabierto");
+  await pausa(2000);
+  sobre.classList.remove("entreabierto");
+  $("aviso").textContent = "¡Casi! Todavía no es medianoche";
+  await pausa(2200);
+}
+
+function terminarAdelanto() {
+  adelantando = false;
+  $("volver").hidden = true;
+  if (Date.now() >= meta && !$("carta").hidden) return;
+  abriendo = false;
+  $("carta").hidden = true;
+  $("espera").hidden = false;
+  scrollTo(0, 0);
+  sobre.classList.remove("entreabierto", "temblor", "abierto", "guardado");
+  $("tiempo").style.visibility = "";
+  $("aviso").textContent = "Esta carta se abre en";
+  if (modo === "completo") $("nota").textContent = "Vuelve a medianoche para recibir el 2027.";
+  $("nota").hidden = false;
+}
+
+async function empezar() {
+  if (tocaAdelanto()) {
+    try { await adelanto(); } catch (e) { console.warn(e); }
+    terminarAdelanto();
+    marcarVisto();
+  }
+  actualizar(); // la cuenta real siempre arranca, pase lo que pase con el adelanto
+}
+
+empezar();
+</script>
+</body>
+</html>
