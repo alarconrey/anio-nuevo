@@ -96,7 +96,8 @@
     z-index: 4;
     left: 5%; right: 5%; bottom: 5%;
     font-family: var(--mano);
-    font-size: 1.7rem;
+    font-size: 2.2rem;
+    font-weight: 700;
     line-height: 1;
     color: #fff1e4;
     white-space: nowrap;
@@ -120,6 +121,7 @@
     font-size: 1.1rem;
     cursor: pointer;
   }
+  .destino.largo { font-size: 1.5rem; }
   .abierto { cursor: default; transform: translateY(18%); }
   .abierto .sello { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
   .abierto .solapa { z-index: 1; transform: rotateX(180deg); background: var(--rojo-oscuro); }
@@ -141,7 +143,7 @@
   @keyframes desplegar { from { opacity: 0; transform: translateY(30px) scale(.86); } }
   .fecha { font-size: .95rem; color: #85505a; text-align: right; }
   #saludo, #texto p, #versiculo, #despedida, #firma { font-family: var(--mano); font-weight: 500; overflow-wrap: anywhere; }
-  #saludo { margin-top: 1rem; font-size: 1.9rem; line-height: 1.15; }
+  #saludo { margin-top: 1rem; font-size: 2.5rem; font-weight: 700; line-height: 1.05; }
   h1 { margin: .5rem 0 1rem; font-family: var(--mano); font-size: clamp(2.9rem, 14vw, 4.4rem); line-height: .95; font-weight: 700; color: var(--rojo); text-wrap: balance; }
   #texto p { font-size: 1.6rem; line-height: 1.3; }
   #texto p + p { margin-top: .8rem; }
@@ -213,6 +215,7 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sobre = $("sobre");
 
 $("destino").textContent = "Para " + (nombre || "ti");
+$("destino").classList.toggle("largo", nombre.length > 14);
 $("saludo").textContent = "Para " + (nombre || "ti") + ":";
 for (const parrafo of TEXTO) {
   const p = document.createElement("p");

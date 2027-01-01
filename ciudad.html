@@ -36,6 +36,7 @@
     text-shadow: 0 1px 14px var(--noche);
   }
   .intro { font-size: 1.5rem; line-height: 1.25; color: var(--suave); overflow-wrap: anywhere; text-wrap: balance; }
+  #quien { margin-bottom: .3rem; font-size: clamp(3rem, 15vw, 5rem); line-height: 1.05; font-weight: 700; color: var(--claro); overflow-wrap: anywhere; text-wrap: balance; }
   .reloj { display: flex; justify-content: center; gap: 4vw; margin-top: 1rem; }
   .reloj b {
     display: block;
@@ -80,6 +81,7 @@
 <div class="cielo" aria-hidden="true"><canvas id="lienzo"></canvas></div>
 <main>
   <section id="cuenta">
+    <p id="quien" hidden></p>
     <p class="intro" id="intro">La ciudad espera el 2027</p>
     <div class="reloj" id="reloj" role="timer">
       <div id="cajaDias" hidden><b id="d">0</b><span>días</span></div>
@@ -130,7 +132,8 @@ $("versiculo").textContent = "“" + VERSICULO + "”";
 $("cita").textContent = CITA;
 $("firma").textContent = FIRMA;
 if (nombre) {
-  $("intro").textContent = nombre + ", la ciudad espera el 2027";
+  $("quien").textContent = nombre;
+  $("quien").hidden = false;
   $("nombre").textContent = nombre;
   $("nombre").hidden = false;
 }
@@ -375,7 +378,7 @@ function tocaAdelanto() {
 const textoIntro = $("intro").textContent;
 
 async function adelanto() {
-  $("intro").textContent = (nombre ? nombre + ", un" : "Un") + " pequeño adelanto en";
+  $("intro").textContent = "Un pequeño adelanto en";
   $("reloj").hidden = true;
   $("final").hidden = false;
   for (let n = 10; n > 0; n--) {
@@ -393,7 +396,7 @@ async function adelanto() {
   }
   $("final").hidden = true;
   $("intro").hidden = true;
-  $("avance").textContent = (nombre ? nombre + ", se" : "Se") + " viene el 2027";
+  $("avance").textContent = "Se viene el 2027";
   $("avance").hidden = false;
   previa = performance.now();
   if (quieto) escena(0);

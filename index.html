@@ -41,6 +41,7 @@
     padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
   }
   .intro { font-size: 1.25rem; line-height: 1.4; color: var(--suave); overflow-wrap: anywhere; }
+  #quien { margin-bottom: .3rem; font-size: clamp(2.6rem, 12.5vw, 4.5rem); line-height: 1.05; font-weight: 700; color: var(--claro); overflow-wrap: anywhere; text-wrap: balance; }
   .reloj { margin-top: 1.25rem; }
   .fila { display: flex; align-items: baseline; justify-content: center; gap: .75rem; }
   .fila b {
@@ -55,7 +56,7 @@
   .fila span { width: 5.5rem; text-align: left; font-size: 1.1rem; color: var(--suave); }
   #final { font-size: min(65vw, 50vh); line-height: 1.1; font-weight: 200; color: var(--oro); font-variant-numeric: tabular-nums; }
   h1 { font-size: clamp(2.8rem, 14vw, 5.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
-  #nombre { margin-top: .6rem; font-size: clamp(1.8rem, 9vw, 3.2rem); line-height: 1.15; font-weight: 300; color: var(--oro); overflow-wrap: anywhere; }
+  #nombre { margin-top: .6rem; font-size: clamp(2.1rem, 10.5vw, 3.8rem); line-height: 1.1; font-weight: 700; color: var(--oro); overflow-wrap: anywhere; }
   #mensaje { margin: 1.5rem auto 0; max-width: 26rem; font-size: 1.15rem; line-height: 1.55; text-wrap: pretty; }
   #feliz { text-shadow: 0 2px 18px var(--noche); }
   #avance { font-size: clamp(2.2rem, 11vw, 4rem); line-height: 1.1; font-weight: 700; overflow-wrap: anywhere; text-wrap: balance; }
@@ -87,6 +88,7 @@
 <canvas id="cielo" aria-hidden="true"></canvas>
 <main>
   <section id="cuenta">
+    <p id="quien" hidden></p>
     <p class="intro" id="intro">Falta muy poco para el 2027</p>
     <div class="reloj" id="reloj" role="timer">
       <div class="fila" id="filaDias" hidden><b id="d">0</b><span>días</span></div>
@@ -133,7 +135,8 @@ $("versiculo").textContent = "“" + VERSICULO + "”";
 $("cita").textContent = CITA;
 $("firma").textContent = FIRMA;
 if (nombre) {
-  $("intro").textContent = nombre + ", falta muy poco para el 2027";
+  $("quien").textContent = nombre;
+  $("quien").hidden = false;
   $("nombre").textContent = nombre;
   $("nombre").hidden = false;
 }
@@ -264,7 +267,7 @@ function tocaAdelanto() {
 const textoIntro = $("intro").textContent;
 
 async function adelanto() {
-  $("intro").textContent = (nombre ? nombre + ", un" : "Un") + " pequeño adelanto en";
+  $("intro").textContent = "Un pequeño adelanto en";
   $("reloj").hidden = true;
   $("final").hidden = false;
   for (let n = 10; n > 0; n--) {
@@ -281,7 +284,7 @@ async function adelanto() {
   }
   $("final").hidden = true;
   $("intro").hidden = true;
-  $("avance").textContent = (nombre ? nombre + ", se" : "Se") + " viene el 2027";
+  $("avance").textContent = "Se viene el 2027";
   $("avance").hidden = false;
   celebrando = true;
   await pausa(4000);
