@@ -117,7 +117,7 @@
 const MENSAJE = "Que el Señor te acompañe todos los días y en cada paso que das.";
 const VERSICULO = "Jehová te bendiga, y te guarde.";
 const CITA = "Números 6:24";
-const FIRMA = "Alvaro";
+const FIRMA = "Tu amigo, Alvaro";
 const ADELANTO = "completo"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
 const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
 // Links: ?para=Ana   ·   Prueba de 10 segundos: ?para=Ana&demo=1   ·   Repetir el adelanto: ?adelanto=1 (o =completo, =corto)
@@ -131,7 +131,7 @@ const meta = params.get("demo") === "1" ? Date.now() + 10000 : FECHA.getTime();
 $("mensaje").textContent = MENSAJE;
 $("versiculo").textContent = "“" + VERSICULO + "”";
 $("cita").textContent = CITA;
-$("firma").textContent = "— " + FIRMA;
+$("firma").textContent = FIRMA;
 if (nombre) {
   $("intro").textContent = nombre + ", falta muy poco para el 2027";
   $("nombre").textContent = nombre;
