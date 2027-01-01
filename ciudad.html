@@ -113,6 +113,9 @@ const MENSAJE = "Que el Señor te acompañe todos los días y en cada paso que d
 const VERSICULO = "Jehová te bendiga, y te guarde.";
 const CITA = "Números 6:24";
 const FIRMA = "Tu amigo, Alvaro";
+// Para grupos: agrega &grupo=1 al link
+const MENSAJE_GRUPO = "Que el Señor los acompañe todos los días y en cada paso que dan.";
+const FIRMA_GRUPO = "Su amigo, Alvaro";
 const ADELANTO = "completo"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
 const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
 const HORAS_LUCES = 6; // las ventanas se van encendiendo durante estas últimas horas
@@ -127,10 +130,11 @@ const meta = demo ? Date.now() + 10000 : FECHA.getTime();
 const tramo = demo ? 10000 : HORAS_LUCES * 3600000;
 const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-$("mensaje").textContent = MENSAJE;
+const grupo = params.get("grupo") === "1";
+$("mensaje").textContent = grupo ? MENSAJE_GRUPO : MENSAJE;
 $("versiculo").textContent = "“" + VERSICULO + "”";
 $("cita").textContent = CITA;
-$("firma").textContent = FIRMA;
+$("firma").textContent = grupo ? FIRMA_GRUPO : FIRMA;
 if (nombre) {
   $("quien").textContent = nombre;
   $("quien").hidden = false;

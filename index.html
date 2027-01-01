@@ -120,6 +120,9 @@ const MENSAJE = "Que el Señor te acompañe todos los días y en cada paso que d
 const VERSICULO = "Jehová te bendiga, y te guarde.";
 const CITA = "Números 6:24";
 const FIRMA = "Tu amigo, Alvaro";
+// Para grupos: agrega &grupo=1 al link
+const MENSAJE_GRUPO = "Que el Señor los acompañe todos los días y en cada paso que dan.";
+const FIRMA_GRUPO = "Su amigo, Alvaro";
 const ADELANTO = "completo"; // primera vez: "completo" = muestra toda la felicitación, "corto" = no la revela
 const FECHA = new Date(2027, 0, 1, 0, 0, 0); // hora local del celular (enero = 0)
 // Links: ?para=Ana   ·   Prueba de 10 segundos: ?para=Ana&demo=1   ·   Repetir el adelanto: ?adelanto=1 (o =completo, =corto)
@@ -130,10 +133,11 @@ const params = new URLSearchParams(location.search);
 const nombre = (params.get("para") || "").trim().slice(0, 40);
 const meta = params.get("demo") === "1" ? Date.now() + 10000 : FECHA.getTime();
 
-$("mensaje").textContent = MENSAJE;
+const grupo = params.get("grupo") === "1";
+$("mensaje").textContent = grupo ? MENSAJE_GRUPO : MENSAJE;
 $("versiculo").textContent = "“" + VERSICULO + "”";
 $("cita").textContent = CITA;
-$("firma").textContent = FIRMA;
+$("firma").textContent = grupo ? FIRMA_GRUPO : FIRMA;
 if (nombre) {
   $("quien").textContent = nombre;
   $("quien").hidden = false;
