@@ -94,9 +94,9 @@
   <p class="firma aparece">Con cariño:<strong>Flia. Álvarez Cadena</strong>Sucre, 1/1/27</p>
 </main>
 <script>
-// Link con nombre: pastor.html?para=Ana   ·   Sin nombre dice "Amad@"
+// Link con nombre: pastor.html?para=Ana   ·   Dice "Amad@ Ana,"; sin nombre, "Amad@,"
 const nombre = (new URLSearchParams(location.search).get("para") || "").trim().slice(0, 40);
-if (nombre) document.getElementById("quien").textContent = nombre + ",";
+if (nombre) document.getElementById("quien").textContent = "Amad@ " + nombre + ",";
 
 for (let i = 0; i < 55; i++) {
   const e = document.createElement("i"), lado = 1 + Math.random() * 2;
